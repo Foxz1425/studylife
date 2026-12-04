@@ -18,6 +18,14 @@ public class SupportedLanguagesTests
         Assert.Contains(SupportedLanguages.LegacyDefault, codes);
     }
 
+    [Fact]
+    public void Chinese_is_appended_after_the_existing_languages()
+    {
+        var codes = SupportedLanguages.Codes;
+        Assert.Equal("zh", codes[^1]);
+        Assert.Equal("ru", codes[^2]);
+    }
+
     [Theory]
     [InlineData("de", true)]
     [InlineData("pt", true)]
@@ -38,5 +46,26 @@ public class SupportedLanguagesTests
     [InlineData("-de", null)]
     [InlineData(null, null)]
     public void Match_finds_the_language_of_a_tag(string? tag, string? expected)
+        => Assert.Equal(expected, SupportedLanguages.Match(tag));
+
+    [Theory]
+    [InlineData("zh", "zh")]
+    [InlineData("zh-CN", "zh")]
+    [InlineData("zh-SG", "zh")]
+    [InlineData("zh-Hans", "zh")]
+    [InlineData("zh-Hans-CN", "zh")]
+    [InlineData("zh_Hans_SG", "zh")]
+    [InlineData("ZH-HANS", "zh")]
+    [InlineData("zh-CHS", "zh")]
+    [InlineData("zh-Hans-HK", "zh")]
+    [InlineData("zh-TW", null)]
+    [InlineData("zh-HK", null)]
+    [InlineData("zh-MO", null)]
+    [InlineData("zh-Hant", null)]
+    [InlineData("zh-Hant-TW", null)]
+    [InlineData("zh-Hant-CN", null)]
+    [InlineData("ZH_TW", null)]
+    [InlineData("zh-CHT", null)]
+    public void Chinese_tags_match_simplified_only(string? tag, string? expected)
         => Assert.Equal(expected, SupportedLanguages.Match(tag));
 }

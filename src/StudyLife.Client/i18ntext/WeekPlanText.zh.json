@@ -1,6 +1,6 @@
 {
   "Heading": "周计划",
-  "Subtitle": "本周计划学习任务的可打印总览 — 打印出来贴在墙上。",
+  "Subtitle": "本周计划学习时段的可打印总览 — 打印出来贴在墙上。",
   "BackLink": "← 返回我的课表",
   "ExportButton": "🖨 打印周计划",
   "WeekRangeFormat": "周次：{0} – {1}",
@@ -9,10 +9,10 @@
   "PlannedHoursLabel": "本周计划学习时长",
   "WeeklyGoalLabel": "每周学习目标",
   "WeeklyGoalFormat": "{0}–{1} 小时",
-  "SessionCountLabel": "计划学习任务",
-  "NoSessions": "这一天没有安排学习任务。",
+  "SessionCountLabel": "计划学习时段",
+  "NoSessions": "这一天没有安排学习时段。",
   "TableTime": "时间",
-  "TableCourse": "学科",
+  "TableCourse": "课程",
   "TableTopic": "知识点",
   "FooterNote": "由 StudyAtrium 自动生成。"
 }
